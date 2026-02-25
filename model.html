@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CLICK2FIT Model</title>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  display: flex;
+  background: linear-gradient(135deg, #0f2027, #1e3c32, #2e5f4d);
+  color: white;
+  overflow: hidden;
+}
+
+
+.sidebar {
+  width: 250px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: inset -1px 0 0 rgba(255,255,255,0.1);
+}
+
+.logo {
+  width: 140px;
+  margin-bottom: 25px;
+  align-self: center;
+}
+
+.measure-card {
+  background: rgba(255,255,255,0.1);
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 15px;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.measure-card:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.viewer-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+model-viewer {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border-radius: 0; 
+  box-shadow: none;
+}
+
+
+.jacket-panel {
+  width: 250px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  overflow-y: auto;
+}
+
+.jacket {
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.jacket:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.jacket img {
+  width: 160px; 
+  height: auto;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.jacket span {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+.section-title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="sidebar">
+<a href="index.html">
+  <img src="logo.png" class="logo" alt="CLICK2FIT Logo">
+</a>
+
+<div id="measures"></div>
+</div>
+
+
+<div class="viewer-container">
+<model-viewer
+  id="avatar"
+  src="human_body_base_mesh_male.glb"
+  auto-rotate
+  camera-controls
+  shadow-intensity="1"
+  exposure="1">
+</model-viewer>
+</div>
+
+
+<div class="jacket-panel">
+<div class="section-title">Izaberite odelo</div>
+
+<div class="jacket" onclick="changeJacket(1)">
+<img src="brown-classic-kurta-sethouse-of-kckurta-setciceroni-394530.webp">
+<span>Braon odelo</span>
+</div>
+
+<div class="jacket" onclick="changeJacket(2)">
+<img src="KP009REDEMB-_1_072230ad-ce32-4d03-8e7d-27c06b8eba59.webp">
+<span>Crveno odelo</span>
+</div>
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const data = [
+  ["Ramena", params.get("shoulders") + " cm"],
+  ["Visina", params.get("height") + " cm"],
+  ["Težina", params.get("weight") + " kg"],
+  ["Grudi", params.get("chest") + " cm"]
+];
+
+let measuresDiv = document.getElementById("measures");
+
+data.forEach(item => {
+  let div = document.createElement("div");
+  div.className = "measure-card";
+  div.innerHTML = `<strong>${item[0]}:</strong> ${item[1]}`;
+  measuresDiv.appendChild(div);
+});
+
+
+function changeJacket(num){
+  const model = document.getElementById("avatar");
+
+  if(num === 1){
+    model.src = "indian_man_in_kurta.glb"; 
+  } else if(num === 2){
+    model.src = "indian_man_in_kurta_2.glb";
+  }
+}
+</script>
+
+</body>
+</html>

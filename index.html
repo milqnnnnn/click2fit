@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CLICK2FIT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  background: linear-gradient(135deg, #0f2027, #1e3c32, #2e5f4d);
+  color: white;
+}
+
+.container {
+  width: 550px;
+  padding: 50px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.logo {
+  width: 160px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-weight: 600;
+  margin-bottom: 35px;
+  font-size: 26px;
+}
+
+input {
+  width: 100%;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 12px;
+  border: none;
+  font-size: 17px;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 20px;
+  margin-top: 25px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #1f4037, #2e7d5b);
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="logo.png" class="logo" alt="CLICK2FIT Logo">
+
+<h2>Unesite vaše dimenzije</h2>
+
+<input type="number" id="shoulders" placeholder="Širina ramena (cm)">
+<input type="number" id="height" placeholder="Visina (cm)">
+<input type="number" id="weight" placeholder="Težina (kg)">
+<input type="number" id="chest" placeholder="Obim grudi (cm)">
+
+<button onclick="goToModel()">Nastavi</button>
+
+</div>
+
+<script>
+function goToModel(){
+  let shoulders = document.getElementById("shoulders").value;
+  let height = document.getElementById("height").value;
+  let weight = document.getElementById("weight").value;
+  let chest = document.getElementById("chest").value;
+
+  let url = `model.html?shoulders=${shoulders}&height=${height}&weight=${weight}&chest=${chest}`;
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>
